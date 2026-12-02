@@ -959,9 +959,7 @@ export function LetterPreview({ data }: { data: OfferLetterFormState }) {
 
           {/* Intro */}
           <p className="text-[13px] leading-[1.6] text-justify mb-4 indent-12">
-            {renderFormattedText(
-              `we have the pleasure to inform you that you have been selected for engagement **for the post of ${data.post.toLowerCase()}** on the following terms and conditions:-`,
-            )}
+            {renderFormattedText(getClause("clause_intro"))}
           </p>
 
           {/* Clauses list */}

@@ -7,28 +7,53 @@ export interface ClauseMeta {
 }
 
 export const STANDARD_CLAUSES: ClauseMeta[] = [
+  {
+    id: "clause_intro",
+    label: "Intro Paragraph (Selected for engagement...)",
+    category: "Page 1 Terms",
+  },
   { id: "clause_i", label: "Clause i) Contract Period & Extension", category: "Page 1 Terms" },
   { id: "clause_ii", label: "Clause ii) Headquarters Location", category: "Page 1 Terms" },
   { id: "clause_iii", label: "Clause iii) Consolidated Pay & Increment", category: "Page 1 Terms" },
   { id: "clause_iii_a", label: "Clause iii-a) Pay based on attendance", category: "Page 1 Terms" },
   { id: "clause_iii_b", label: "Clause iii-b) Company borne costs", category: "Page 1 Terms" },
-  { id: "clause_iii_ta_da", label: "Clause iii-TA/DA) Reimbursement text", category: "Page 1 Terms" },
-  { id: "clause_iv_1", label: "Responsibility 1) Relationship Building", category: "Responsibilities" },
+  {
+    id: "clause_iii_ta_da",
+    label: "Clause iii-TA/DA) Reimbursement text",
+    category: "Page 1 Terms",
+  },
+  {
+    id: "clause_iv_1",
+    label: "Responsibility 1) Relationship Building",
+    category: "Responsibilities",
+  },
   { id: "clause_iv_2", label: "Responsibility 2) Promotion & Sales", category: "Responsibilities" },
   { id: "clause_iv_3", label: "Responsibility 3) Field Visits", category: "Responsibilities" },
-  { id: "clause_iv_4", label: "Responsibility 4) Payments & Reports", category: "Responsibilities" },
+  {
+    id: "clause_iv_4",
+    label: "Responsibility 4) Payments & Reports",
+    category: "Responsibilities",
+  },
   { id: "clause_v", label: "Clause v) No other monetary benefit", category: "Page 2 Terms" },
   { id: "clause_vi", label: "Clause vi) Leaves entitlement", category: "Page 2 Terms" },
   { id: "clause_vii", label: "Clause vii) Weekly rest & Holidays", category: "Page 2 Terms" },
   { id: "clause_viii", label: "Clause viii) Work duties & locations", category: "Page 2 Terms" },
   { id: "clause_ix", label: "Clause ix) Full-time service exclusivity", category: "Page 2 Terms" },
   { id: "clause_x", label: "Clause x) Work under supervision", category: "Page 2 Terms" },
-  { id: "clause_2_cert", label: "Clause 2) Required original certificates", category: "Page 2 Terms" },
+  {
+    id: "clause_2_cert",
+    label: "Clause 2) Required original certificates",
+    category: "Page 2 Terms",
+  },
   { id: "clause_3", label: "Clause 3) No interest in other contracts", category: "Page 3 Terms" },
   { id: "clause_4", label: "Clause 4) Termination by Company", category: "Page 3 Terms" },
   { id: "clause_4_1", label: "Clause 4.1) Termination by Employee", category: "Page 3 Terms" },
   { id: "clause_5", label: "Clause 5) Notice pay calculation base", category: "Page 3 Terms" },
-  { id: "clause_6", label: "Clause 6) Confidentiality & Official secrets", category: "Page 3 Terms" },
+  {
+    id: "clause_6",
+    label: "Clause 6) Confidentiality & Official secrets",
+    category: "Page 3 Terms",
+  },
   { id: "clause_7", label: "Clause 7) Integrity & Discipline", category: "Page 3 Terms" },
   { id: "clause_8", label: "Clause 8) Safekeeping of Company property", category: "Page 3 Terms" },
   { id: "clause_9", label: "Clause 9) Dismissal on false info", category: "Page 3 Terms" },
@@ -44,15 +69,36 @@ function numberToIndianWords(salaryStr: string): string {
   if (isNaN(num) || num === 0) return "";
 
   const a = [
-    "", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten",
-    "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen"
+    "",
+    "one",
+    "two",
+    "three",
+    "four",
+    "five",
+    "six",
+    "seven",
+    "eight",
+    "nine",
+    "ten",
+    "eleven",
+    "twelve",
+    "thirteen",
+    "fourteen",
+    "fifteen",
+    "sixteen",
+    "seventeen",
+    "eighteen",
+    "nineteen",
   ];
   const b = ["", "", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"];
 
   function numToWords(n: number): string {
     if (n < 20) return a[n];
     if (n < 100) return b[Math.floor(n / 10)] + (n % 10 !== 0 ? " " + a[n % 10] : "");
-    if (n < 1000) return a[Math.floor(n / 100)] + " hundred" + (n % 100 !== 0 ? " and " + numToWords(n % 100) : "");
+    if (n < 1000)
+      return (
+        a[Math.floor(n / 100)] + " hundred" + (n % 100 !== 0 ? " and " + numToWords(n % 100) : "")
+      );
     return "";
   }
 
@@ -90,6 +136,8 @@ export function getDefaultClauseText(clauseId: string, data: OfferLetterFormStat
   const formattedSalaryWords = salaryWords ? `(Rupees ${salaryWords} Only)` : "";
 
   switch (clauseId) {
+    case "clause_intro":
+      return `we have the pleasure to inform you that you have been selected for engagement **for the post of ${data.post.toLowerCase()}** on the following terms and conditions:-`;
     case "clause_i":
       return `Your engagement on contract basis will be for a period of maximum up to ${data.contract_period} initially or till the age of 60 years, whichever is earlier, with effect from the date of joining. The initial agreed period can be extended based on satisfactory performance and depending on the requirement at the discretion of Management. The post is not against any permanent vacancy. This engagement will not entitle you to claim regular/ permanent employment in future. The engagement of your services would automatically end on the expiry of initial/ agreed period, unless an order for extension for further period is issued to you in writing.`;
     case "clause_ii":
@@ -182,9 +230,14 @@ export function getDefaultClauseText(clauseId: string, data: OfferLetterFormStat
       return `If it is revealed that any information submitted to the company by you in your application/Bio-data/declaration, is incorrect or false or misleading or not matching with the advertised specifications and/ or amounting to suppression of information etc., this offer is liable to be cancelled/terminated, as the case may be, with immediate effect without any compensation whatsoever.`;
     case "clause_10":
       return `Any other matter not specifically provided above shall be dealt with as per the discretion of the management.`;
-    case "clause_11":
-      const leadText = data.joining_deadline.toLowerCase().startsWith("any") || data.joining_deadline.toLowerCase().startsWith("on") ? "" : "any working day from ";
+    case "clause_11": {
+      const leadText =
+        data.joining_deadline.toLowerCase().startsWith("any") ||
+        data.joining_deadline.toLowerCase().startsWith("on")
+          ? ""
+          : "any working day from ";
       return `If you accept the above mentioned terms and conditions, you are requested to indicate your acceptance on the duplicate copy of this letter and return to this Office within a week of the receipt of this letter and report for duty to **Executive Director, VANIKI CROP SCIENCE PVT. LTD. DURG Chhattisgarh** on ${leadText}**${data.joining_deadline}**.`;
+    }
     case "clause_12":
       return `Please note that this letter of engagement would stand automatically withdrawn/ cancelled if your acceptance is not received before the stipulated date/ failure to join within prescribed time.`;
     case "clause_13":
