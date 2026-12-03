@@ -177,6 +177,7 @@ export function OfferLetterForm({ initial, letterId }: Props) {
           company_phone: parsed.company_phone ?? base.company_phone,
           company_corporate_add: parsed.company_corporate_add ?? base.company_corporate_add,
           company_shop_add: parsed.company_shop_add ?? base.company_shop_add,
+          signatory_title: parsed.signatory_title ?? base.signatory_title,
         };
       } catch (_e) {
         // ignore parse error
@@ -296,6 +297,7 @@ export function OfferLetterForm({ initial, letterId }: Props) {
           form.company_corporate_add ??
           "Shop No.34, Krishi Upaj Mandi, Dhamdha Road, Durg 491001 (C.G.)",
         company_shop_add: form.company_shop_add ?? "Bazar Chowk Bori, Dist-Durg 491001 (C.G.)",
+        signatory_title: form.signatory_title ?? "",
       }),
     };
 
@@ -305,6 +307,7 @@ export function OfferLetterForm({ initial, letterId }: Props) {
       company_phone,
       company_corporate_add,
       company_shop_add,
+      signatory_title,
       ...dbForm
     } = form;
 
@@ -428,6 +431,13 @@ export function OfferLetterForm({ initial, letterId }: Props) {
                 placeholder="Certificate text..."
               />
             </Field>
+            <SignatorySelector
+              label="Signatory Designation (Bottom Right)"
+              value={form.signatory_title || ""}
+              defaultTitle="Authorized Signatory"
+              onChange={(val) => update("signatory_title", val)}
+              className="md:col-span-2"
+            />
           </CardContent>
         </Card>
       ) : form.role === "lifting_discount" ? (
@@ -529,13 +539,14 @@ export function OfferLetterForm({ initial, letterId }: Props) {
                   placeholder="Sajal Kumar Tamrakar"
                 />
               </Field>
-              <Field label="Signatory Designation">
-                <Input
-                  value={form.jurisdiction}
-                  onChange={(e) => update("jurisdiction", e.target.value)}
-                  placeholder="Manager, Vaniki Crop Science Pvt Ltd"
-                />
-              </Field>
+              <SignatorySelector
+                label="Signatory Designation"
+                value={form.jurisdiction}
+                defaultTitle="Manager, Vaniki Crop Science Pvt Ltd"
+                extraPresets={["Manager, Vaniki Crop Science Pvt Ltd"]}
+                onChange={(val) => update("jurisdiction", val)}
+                className="md:col-span-2"
+              />
             </CardContent>
           </Card>
 
@@ -646,13 +657,14 @@ export function OfferLetterForm({ initial, letterId }: Props) {
                   placeholder="VANIKI CROP SCIENCE PVT. LTD."
                 />
               </Field>
-              <Field label="हस्ताक्षरकर्ता पद (Signatory Title)" className="md:col-span-2">
-                <Input
-                  value={form.jurisdiction}
-                  onChange={(e) => update("jurisdiction", e.target.value)}
-                  placeholder="अधिकृत हस्ताक्षरकर्ता"
-                />
-              </Field>
+              <SignatorySelector
+                label="हस्ताक्षरकर्ता पद (Signatory Title)"
+                value={form.jurisdiction}
+                defaultTitle="अधिकृत हस्ताक्षरकर्ता"
+                extraPresets={["अधिकृत हस्ताक्षरकर्ता"]}
+                onChange={(val) => update("jurisdiction", val)}
+                className="md:col-span-2"
+              />
             </CardContent>
           </Card>
 
@@ -1009,13 +1021,13 @@ export function OfferLetterForm({ initial, letterId }: Props) {
                   placeholder="e.g. Authorized Signatory / Name"
                 />
               </Field>
-              <Field label="Signatory Designation">
-                <Input
-                  value={form.jurisdiction || ""}
-                  onChange={(e) => update("jurisdiction", e.target.value)}
-                  placeholder="e.g. Director / Operations Manager"
-                />
-              </Field>
+              <SignatorySelector
+                label="Signatory Designation"
+                value={form.jurisdiction || ""}
+                defaultTitle="Authorized Signatory"
+                onChange={(val) => update("jurisdiction", val)}
+                className="md:col-span-2"
+              />
               <Field label="Corporate Identity Number (CIN)">
                 <Input
                   value={form.company_corporate_add || ""}
@@ -1210,6 +1222,13 @@ export function OfferLetterForm({ initial, letterId }: Props) {
                       onChange={(e) => update("jurisdiction", e.target.value)}
                     />
                   </Field>
+                  <SignatorySelector
+                    label="Signatory Title (Bottom Signature)"
+                    value={form.signatory_title || ""}
+                    defaultTitle="DIRECTOR"
+                    onChange={(val) => update("signatory_title", val)}
+                    className="md:col-span-2"
+                  />
                 </CardContent>
               </CollapsibleContent>
             </Collapsible>
@@ -1464,5 +1483,61 @@ function Field({
       </Label>
       {children}
     </div>
+  );
+}
+
+const DEFAULT_SIGNATORY_PRESETS = [
+  "DIRECTOR",
+  "AUTHORIZED SIGNATORY",
+  "MANAGING DIRECTOR",
+  "HR MANAGER",
+  "OPERATIONS MANAGER",
+];
+
+function SignatorySelector({
+  label,
+  value,
+  defaultTitle,
+  extraPresets = [],
+  onChange,
+  className,
+}: {
+  label: string;
+  value: string;
+  defaultTitle: string;
+  extraPresets?: string[];
+  onChange: (val: string) => void;
+  className?: string;
+}) {
+  const presets = Array.from(new Set([...extraPresets, ...DEFAULT_SIGNATORY_PRESETS]));
+  const effectiveValue = value || defaultTitle;
+
+  return (
+    <Field label={label} className={className}>
+      <div className="space-y-2">
+        <div className="flex flex-wrap gap-1.5">
+          {presets.map((preset) => {
+            const isActive = effectiveValue.toLowerCase() === preset.toLowerCase();
+            return (
+              <Button
+                key={preset}
+                type="button"
+                size="sm"
+                variant={isActive ? "default" : "outline"}
+                className="h-7 text-xs"
+                onClick={() => onChange(preset)}
+              >
+                {preset}
+              </Button>
+            );
+          })}
+        </div>
+        <Input
+          value={value}
+          onChange={(e) => onChange(e.target.value)}
+          placeholder={`Default: ${defaultTitle} (or type custom title)`}
+        />
+      </div>
+    </Field>
   );
 }

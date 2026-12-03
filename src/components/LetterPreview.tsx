@@ -112,6 +112,7 @@ export function LetterPreview({ data }: { data: OfferLetterFormState }) {
   let company_phone = "9302228883";
   let company_corporate_add = "Shop No.34, Krishi Upaj Mandi, Dhamdha Road, Durg 491001 (C.G.)";
   let company_shop_add = "Bazar Chowk Bori, Dist-Durg 491001 (C.G.)";
+  let signatory_title = "";
 
   const companyBlock = data.custom_blocks.find((b) => b.id === "company_details");
   if (companyBlock) {
@@ -122,6 +123,7 @@ export function LetterPreview({ data }: { data: OfferLetterFormState }) {
       if (parsed.company_phone) company_phone = parsed.company_phone;
       if (parsed.company_corporate_add) company_corporate_add = parsed.company_corporate_add;
       if (parsed.company_shop_add) company_shop_add = parsed.company_shop_add;
+      if (parsed.signatory_title) signatory_title = parsed.signatory_title;
     } catch (_e) {
       // ignore parse error
     }
@@ -269,7 +271,9 @@ export function LetterPreview({ data }: { data: OfferLetterFormState }) {
                   {/* Spacer for physical signature/stamp */}
                   <div className="h-24"></div>
 
-                  <p className="font-bold text-neutral-900 uppercase">Authorized Signatory</p>
+                  <p className="font-bold text-neutral-900 uppercase">
+                    {signatory_title || "Authorized Signatory"}
+                  </p>
                 </div>
               </div>
             </div>
@@ -1268,7 +1272,7 @@ export function LetterPreview({ data }: { data: OfferLetterFormState }) {
               {/* Spacer for physical signature and stamp */}
               <div className="h-28"></div>
 
-              <p className="font-bold">DIRECTOR</p>
+              <p className="font-bold">{signatory_title || "DIRECTOR"}</p>
             </div>
           </div>
 

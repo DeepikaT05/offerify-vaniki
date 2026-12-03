@@ -47,6 +47,7 @@ export interface OfferLetterFormState {
   company_phone?: string;
   company_corporate_add?: string;
   company_shop_add?: string;
+  signatory_title?: string;
 }
 
 export interface OfferLetterRow extends Omit<OfferLetterFormState, "custom_blocks"> {
