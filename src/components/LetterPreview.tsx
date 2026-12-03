@@ -11,6 +11,15 @@ function formatDate(iso: string): string {
   return `${d}.${m}.${y}`;
 }
 
+// Top-right date under the letterhead rule (new letterhead has no printed date line)
+function LetterDate({ iso }: { iso: string }) {
+  return (
+    <div className="absolute z-20 right-[22mm] top-[60mm] text-[14px] text-neutral-900">
+      Date : <span className="font-semibold">{formatDate(iso)}</span>
+    </div>
+  );
+}
+
 function formatDateDash(iso: string): string {
   if (!iso) return "";
   const [y, m, d] = iso.split("-");
@@ -230,6 +239,7 @@ export function LetterPreview({ data }: { data: OfferLetterFormState }) {
             alt="Letterpad Background"
             className={`absolute inset-0 w-full h-full object-fill z-0 pointer-events-none${usePrePrintedHeader ? " print:hidden" : ""}`}
           />
+          <LetterDate iso={data.letter_date} />
 
           {/* Spacer to push body below letterhead */}
           <div style={{ height: "70mm" }} className="w-full flex-shrink-0 z-10 relative" />
@@ -380,6 +390,7 @@ export function LetterPreview({ data }: { data: OfferLetterFormState }) {
             alt="Letterpad Background"
             className={`absolute inset-0 w-full h-full object-fill z-0 pointer-events-none${usePrePrintedHeader ? " print:hidden" : ""}`}
           />
+          <LetterDate iso={data.letter_date} />
 
           {/* Spacer to push body below letterhead */}
           <div style={{ height: "70mm" }} className="w-full flex-shrink-0 z-10 relative" />
@@ -563,6 +574,7 @@ export function LetterPreview({ data }: { data: OfferLetterFormState }) {
             alt="Letterpad Background"
             className={`absolute inset-0 w-full h-full object-fill z-0 pointer-events-none${usePrePrintedHeader ? " print:hidden" : ""}`}
           />
+          <LetterDate iso={data.letter_date} />
 
           {/* Spacer to push body below letterhead */}
           <div style={{ height: "70mm" }} className="w-full flex-shrink-0 z-10 relative" />
@@ -764,6 +776,7 @@ export function LetterPreview({ data }: { data: OfferLetterFormState }) {
             alt="Letterpad Background"
             className={`absolute inset-0 w-full h-full object-fill z-0 pointer-events-none${usePrePrintedHeader ? " print:hidden" : ""}`}
           />
+          <LetterDate iso={data.letter_date} />
 
           {/* Spacer to push body below letterhead */}
           <div style={{ height: "70mm" }} className="w-full flex-shrink-0 z-10 relative" />
@@ -929,6 +942,7 @@ export function LetterPreview({ data }: { data: OfferLetterFormState }) {
           alt="Letterpad Background"
           className={`absolute inset-0 w-full h-full object-fill z-0 pointer-events-none${usePrePrintedHeader ? " print:hidden" : ""}`}
         />
+        <LetterDate iso={data.letter_date} />
 
         {/* Spacer to push body below letterhead on screen and print */}
         <div style={{ height: "70mm" }} className="w-full flex-shrink-0 z-10 relative" />
